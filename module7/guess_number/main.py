@@ -1,3 +1,6 @@
+import random
+
+
 def get_target_number() -> int:
     """
     Генерує випадкове число від 1 до 100, яке повинен
@@ -6,7 +9,8 @@ def get_target_number() -> int:
     :return:
         int -- згенероване число
     """
-    pass
+    num = random.randint(1, 100)
+    return num
 
 
 def get_user_number() -> int:
@@ -18,7 +22,14 @@ def get_user_number() -> int:
     :return:
        int -- число введене користувачем
     """
-    pass
+    while True:
+        num = input("Введіть число: ")
+
+        if not num.isdigit():
+            print("Ви ввели не число")
+            continue
+
+        return int(num)
 
 
 def give_hint(
@@ -38,7 +49,17 @@ def give_hint(
     :return:
         bool -- True якщо користувач вгадав загадане число
     """
-    pass
+
+    if user_number > target_num:
+        print("Менше")
+        return False
+
+    elif user_number < target_num:
+        print("Більше")
+        return False
+
+    else:
+        return True
 
 
 def main() -> None:
@@ -50,7 +71,17 @@ def main() -> None:
 
     гра закінчується коли користувач вгадав число
     """
-    pass
+    target_num = get_target_number()
+    print(f"{target_num = }")
+
+    while True:
+        user_num = get_user_number()
+
+        is_win = give_hint(target_num, user_num)
+
+        if is_win:
+            print("Вітаю ви вгадали")
+            break
 
 
 main()
