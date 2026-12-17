@@ -1,4 +1,9 @@
-def describe_product(name, price, currency="грн", available=True):
+def describe_product(
+    name: str,
+    price: float,
+    currency: str = "грн",
+    available: bool = True,
+) -> None:
     print(f"Товар: {name}")
     print(f"Ціна: {price} {currency}")
 
