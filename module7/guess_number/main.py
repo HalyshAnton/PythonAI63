@@ -1,16 +1,9 @@
-import random
+# from hint import give_hint, get_target_number
 
-
-def get_target_number() -> int:
-    """
-    Генерує випадкове число від 1 до 100, яке повинен
-    вгадати користувач у грі
-
-    :return:
-        int -- згенероване число
-    """
-    num = random.randint(1, 100)
-    return num
+# імпорт з пакета
+# import [пакет]
+# import src.hint
+from src.hint import get_target_number, give_hint
 
 
 def get_user_number() -> int:
@@ -30,36 +23,6 @@ def get_user_number() -> int:
             continue
 
         return int(num)
-
-
-def give_hint(
-    target_num: int,
-    user_number: int,
-) -> bool:
-    """
-    Порівнює число від користувача із загаданим комп'ютером
-    та дає підказку більше або менше
-
-    Також повертає результат чи користувач вгадав
-
-    :param target_num: int -- число загадане комп'ютером
-                            (див get_target_number)
-    :param user_number: int -- число від користувача
-
-    :return:
-        bool -- True якщо користувач вгадав загадане число
-    """
-
-    if user_number > target_num:
-        print("Менше")
-        return False
-
-    elif user_number < target_num:
-        print("Більше")
-        return False
-
-    else:
-        return True
 
 
 def main() -> None:
@@ -84,4 +47,5 @@ def main() -> None:
             break
 
 
-main()
+if __name__ == "__main__":
+    main()
